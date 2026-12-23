@@ -37,8 +37,12 @@ The sheet holds customers' phone numbers and addresses. Share it only with peopl
 
 The order is saved to the sheet when the customer presses "Place order on WhatsApp", and WhatsApp opens with the message ready. The customer still has to press send. A row with no matching WhatsApp message means they stopped there, so you can follow up.
 
-## Put it online
+## Put it online (Cloudflare)
 
-`.github/workflows/deploy.yml` publishes to GitHub Pages on every push to `main`. Turn it on once in **Settings > Pages > Source: GitHub Actions**. Vercel and Netlify also work with their default Vite settings.
+The site runs on Cloudflare at https://oye-pinni.in. Every push to `main` goes live by itself.
 
-After you have a final domain, change `og:image` in `index.html` to the full address (`https://your-domain/share.jpg`) so WhatsApp shows the preview picture.
+First-time setup, in the Cloudflare dashboard:
+
+1. Add the domain `oye-pinni.in` and point your registrar's nameservers to the two Cloudflare gives you.
+2. **Workers & Pages > Create application > GitHub**, pick this repo. Name `oye-pinni`, build command `npm run build`, deploy command `npx wrangler deploy`.
+3. Open the project, then **Settings > Domains & Routes > Add > Custom Domain**: `oye-pinni.in`.
