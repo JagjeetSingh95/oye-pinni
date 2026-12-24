@@ -78,7 +78,7 @@ export const products: Product[] = [
   {
     id: 'methi-channa-sf',
     name: 'Methi Channa Atta',
-    note: 'Sugar-Free',
+    note: 'with Dates',
     ingredients: 'Methi, channa atta, pure desi ghee, sweetened only with dates',
     art: 'dates',
     prices: { 350: 260, 500: 360 },
