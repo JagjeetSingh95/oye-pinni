@@ -75,8 +75,17 @@ export function App() {
             <p className="tagline">Nani taught Maa. Maa taught us.</p>
             <a className="btn gold" href="#menu">Order now</a>
           </div>
-          <img className="hero-photo" src="./plate.webp" alt="Pinnis topped with almonds on a brass plate, one broken open" width="640" height="630" />
+          <picture>
+            <source media="(max-width: 760px)" srcSet="./thali-phone.webp" width="1008" height="915" />
+            <img className="hero-photo" src="./thali.webp" alt="Pinnis topped with almonds on a brass plate, one broken open" width="1144" height="1260" />
+          </picture>
         </section>
+
+        <ul className="promise">
+          <li>Pure desi ghee</li>
+          <li>No white sugar</li>
+          <li>Made at home</li>
+        </ul>
 
         <Menu cart={cart} setQty={setQty} chatLink={chatLink} />
 
@@ -86,7 +95,7 @@ export function App() {
             <p className="lead">A pinni is Punjab's own laddu, and it's only as good as what goes into it. This is what goes into ours.</p>
             <dl>
               <div><dt>Pure desi ghee</dt><dd>The base of every pinni we make.</dd></div>
-              <div><dt>Desi khand, jaggery and dates</dt><dd>The only things we sweeten with.</dd></div>
+              <div><dt>Desi khand, jaggery, dates</dt><dd>The only things we sweeten with.</dd></div>
               <div><dt>Kachi haldi</dt><dd>Raw turmeric in our Haldi Pinni, not powder.</dd></div>
               <div><dt>Dry fruits</dt><dd>Mixed generously through our Atta Pinni.</dd></div>
             </dl>
@@ -115,6 +124,7 @@ export function App() {
                 <p>Shipped to your address. The shipping charge depends on the weight of your order.</p>
               </div>
             </div>
+            <h3 className="how">Three steps to order</h3>
             <ol>
               <li><b>Pick your packs</b> from the menu.</li>
               <li><b>Fill in your address</b> so we know where to send them.</li>
@@ -125,14 +135,15 @@ export function App() {
       </main>
 
       <footer>
+        <div className="band" />
         <div className="wrap">
           <img src="./logo.svg" alt="" width="314" height="201" loading="lazy" />
           <p lang="pa" className="gurmukhi">ਪੰਜਾਬ ਤੋਂ, ਪਿਆਰ ਨਾਲ</p>
           <div className="contact">
             <a href={chatLink} target="_blank" rel="noreferrer">Chat on WhatsApp</a>
             <a href={`tel:+${shop.whatsapp}`}>Call {shop.phoneLabel}</a>
-            {shop.fssai && <span>FSSAI Lic. No. {shop.fssai}</span>}
           </div>
+          {shop.fssai && <p>FSSAI Lic. No. {shop.fssai}</p>}
         </div>
       </footer>
 

@@ -11,6 +11,10 @@ export interface Product {
   note?: string
   /** Shown under the name in the menu. */
   ingredients: string
+  /** Phulkari motif from /public/art, shown until you add a photo. */
+  art: string
+  /** Your own product photo from /public, e.g. './photos/haldi.jpg'. Square works best. */
+  photo?: string
   /** Price in rupees per pack. Leave a size out if you don't sell it. */
   prices: Partial<Record<Size, number>>
 }
@@ -40,6 +44,8 @@ export const products: Product[] = [
     id: 'atta',
     name: 'Atta Pinni',
     ingredients: 'Wheat atta, pure desi ghee, desi khand, dry fruits',
+    art: 'atta',
+    photo: './plate.webp',
     prices: { 350: 260, 500: 360 },
   },
   {
@@ -47,18 +53,21 @@ export const products: Product[] = [
     name: 'Atta Pinni',
     note: 'with Flaxseeds',
     ingredients: 'Wheat atta, flaxseeds, pure desi ghee, desi khand, dry fruits',
+    art: 'flax',
     prices: { 350: 260, 500: 375 },
   },
   {
     id: 'haldi',
     name: 'Haldi Pinni',
     ingredients: 'Raw kachi haldi, pure desi ghee, desi khand',
+    art: 'haldi',
     prices: { 350: 250, 500: 360 },
   },
   {
     id: 'methi-channa',
     name: 'Methi Channa Atta',
     ingredients: 'Methi, channa atta, pure desi ghee, desi khand',
+    art: 'methi',
     prices: { 350: 260, 500: 360 },
   },
   {
@@ -66,18 +75,21 @@ export const products: Product[] = [
     name: 'Methi Channa Atta',
     note: 'Sugar-Free',
     ingredients: 'Methi, channa atta, pure desi ghee, sweetened only with dates',
+    art: 'dates',
     prices: { 350: 260, 500: 360 },
   },
   {
     id: 'ragi',
     name: 'Ragi Date Jaggery',
     ingredients: 'Ragi, dates, jaggery, pure desi ghee',
+    art: 'ragi',
     prices: { 350: 260, 500: 375 },
   },
   {
     id: 'panjeeri',
     name: 'Desi Panjeeri',
     ingredients: 'Roasted atta, pure desi ghee, desi khand',
+    art: 'panjeeri',
     prices: { 500: 350 },
   },
 ]

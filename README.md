@@ -17,6 +17,7 @@ Edit `src/config.ts`. It holds the WhatsApp number, products, prices, shipping r
 
 - **Shipping:** fill in `charge` for each weight in `shippingRates`. Until then the site says shipping is confirmed on WhatsApp.
 - **Video:** put the file in `public/` and set `brandVideo: './brand-video.mp4'`, or paste a YouTube link. Keep a file under about 20 MB.
+- **Product photos:** put square photos in `public/photos/` and set `photo: './photos/haldi.jpg'` on the product. Until then its phulkari motif shows (drawn by `tools/make_art.py`).
 
 ## Connect the order sheet
 

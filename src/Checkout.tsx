@@ -91,13 +91,13 @@ export function Checkout({ open, cart, setQty, onClose, onPlaced }: Props) {
         {placed ? (
           <div className="done">
             <p>Your order <b>{placed.id}</b> is written out in WhatsApp. <b>Press send there</b> and we'll reply to confirm delivery and payment.</p>
-            <a className="btn maroon" href={placed.link} target="_blank" rel="noreferrer">Open WhatsApp</a>
+            <a className="btn rani" href={placed.link} target="_blank" rel="noreferrer">Open WhatsApp</a>
             <p className="hint">WhatsApp didn't open by itself? Use the button above.</p>
           </div>
         ) : lines.length === 0 ? (
           <div className="done">
             <p>Nothing here yet. Add a pack from the menu to start your order.</p>
-            <a className="btn maroon" href="#menu" onClick={close}>See the menu</a>
+            <a className="btn rani" href="#menu" onClick={close}>See the menu</a>
           </div>
         ) : (
           <form onSubmit={submit} noValidate>
@@ -147,7 +147,7 @@ export function Checkout({ open, cart, setQty, onClose, onPlaced }: Props) {
                   <dd>{rupees(subtotal + (delivery ?? 0))}</dd>
                 </div>
               </dl>
-              <button className="btn maroon" type="submit">Place order on WhatsApp</button>
+              <button className="btn rani" type="submit">Place order on WhatsApp</button>
               <p className="hint">We use your details only to deliver this order.</p>
             </div>
           </form>

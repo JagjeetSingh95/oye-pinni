@@ -15,21 +15,16 @@ export function Menu({ cart, setQty, chatLink }: Props) {
   return (
     <section className="menu" id="menu">
       <div className="wrap">
-        <div className="menu-head">
-          <h2>Our pinnis</h2>
-          <fieldset className="sizes">
-            <legend>Pack size</legend>
-            {SIZES.map((s) => (
-              <label key={s}>
-                <input type="radio" name="size" value={s} checked={size === s} onChange={() => setSize(s)} />
-                <span>{s} g</span>
-              </label>
-            ))}
-          </fieldset>
-          <p className="ask">
-            Allergic to something, or want gluten-free? <a href={chatLink} target="_blank" rel="noreferrer">Ask us on WhatsApp</a>
-          </p>
-        </div>
+        <h2>Pick your pinni</h2>
+        <fieldset className="sizes">
+          <legend>Pack size</legend>
+          {SIZES.map((s) => (
+            <label key={s}>
+              <input type="radio" name="size" value={s} checked={size === s} onChange={() => setSize(s)} />
+              <span>{s} g</span>
+            </label>
+          ))}
+        </fieldset>
 
         <ul className="items">
           {products.map((p) => {
@@ -40,18 +35,24 @@ export function Menu({ cart, setQty, chatLink }: Props) {
             const other = SIZES.find((s) => s !== shown && cart[`${p.id}:${s}`])
             return (
               <li key={p.id}>
+                <img className={p.photo ? 'pic photo' : 'pic'} src={p.photo ?? `./art/${p.art}.svg`} alt="" width="400" height="400" loading="lazy" />
                 <div className="item-text">
                   <h3>{name}</h3>
                   <p>{p.ingredients}</p>
                   {shown !== size && <p className="also">{shown} g pack only</p>}
                   {other && <p className="also">{cart[`${p.id}:${other}`]} × {other} g also in your order</p>}
                 </div>
-                <span className="price">{rupees(p.prices[shown]!)}</span>
-                <Stepper key={key} label={`${name}, ${shown} g`} qty={cart[key] ?? 0} onChange={(q) => setQty(key, q)} />
+                <div className="buy">
+                  <span className="price">{rupees(p.prices[shown]!)}</span>
+                  <Stepper key={key} label={`${name}, ${shown} g`} qty={cart[key] ?? 0} onChange={(q) => setQty(key, q)} />
+                </div>
               </li>
             )
           })}
         </ul>
+        <p className="ask">
+          Allergic to something, or want gluten-free? <a href={chatLink} target="_blank" rel="noreferrer">Ask us on WhatsApp</a>
+        </p>
       </div>
     </section>
   )
