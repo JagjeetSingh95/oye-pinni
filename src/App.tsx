@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Amphora, Bike, CandyOff, House, MapPin, Menu as MenuIcon, Phone, ShoppingBag, Truck, X } from 'lucide-react'
+import { Amphora, Bike, CandyOff, House, MapPin, Menu as MenuIcon, Phone, Share2, ShoppingBag, Truck, X } from 'lucide-react'
 import { shop } from './config'
 import { cartLines, rupees, totals, type Cart } from './order'
 import { BrandVideo } from './BrandVideo'
@@ -18,20 +18,31 @@ function loadCart(): Cart {
   }
 }
 
+const shareText = `Try Oye Pinni! Homemade Punjabi pinnis in pure desi ghee, with no white sugar. Nani taught Maa. Maa taught us.\n${shop.url}`
+const shareLink = `https://wa.me/?text=${encodeURIComponent(shareText)}`
+
 const chatLink = `https://wa.me/${shop.whatsapp}?text=${encodeURIComponent('Hi Oye Pinni! I have a question.')}`
 
 export function App() {
-  const [cart, setCart] = useState<Cart>(loadCart)
+  const [cart, setCart] = useState<Cart>({})
+  const [loaded, setLoaded] = useState(false)
   const [open, setOpen] = useState(false)
   const [nav, setNav] = useState(false)
 
+  // Read the saved cart after the first render, so it matches the prerendered page.
   useEffect(() => {
+    setCart(loadCart())
+    setLoaded(true)
+  }, [])
+
+  useEffect(() => {
+    if (!loaded) return
     try {
       localStorage.setItem(CART_KEY, JSON.stringify(cart))
     } catch {
       /* private browsing: the cart just won't be remembered */
     }
-  }, [cart])
+  }, [cart, loaded])
 
   // The small header logo appears once the big one has scrolled away.
   const bigLogo = useRef<HTMLImageElement>(null)
@@ -145,6 +156,7 @@ export function App() {
           <div className="contact">
             <a href={chatLink} target="_blank" rel="noreferrer"><WhatsApp />Chat on WhatsApp</a>
             <a href={`tel:+${shop.whatsapp}`}><Phone />{shop.phoneLabel}</a>
+            <a href={shareLink} target="_blank" rel="noreferrer"><Share2 />Share with family</a>
           </div>
           {shop.fssai && <p>FSSAI Lic. No. {shop.fssai}</p>}
         </div>

@@ -22,6 +22,12 @@ export interface Product {
 export const SIZES: Size[] = [350, 500]
 
 export const shop = {
+  /** Website address, without a slash at the end. */
+  url: 'https://oye-pinni.in',
+
+  /** Links to your Instagram, Facebook or YouTube pages. Google uses them to recognise the brand. */
+  social: [] as string[],
+
   /** Country code + number, digits only. */
   whatsapp: '918556062929',
   phoneLabel: '+91 85560 62929',

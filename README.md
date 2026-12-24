@@ -38,6 +38,13 @@ The sheet holds customers' phone numbers and addresses. Share it only with peopl
 
 The order is saved to the sheet when the customer presses "Place order on WhatsApp", and WhatsApp opens with the message ready. The customer still has to press send. A row with no matching WhatsApp message means they stopped there, so you can follow up.
 
+## SEO and link previews
+
+- Titles, description and Google schema: `src/seo.ts`. Products and prices come from `src/config.ts`, so they always match the shop.
+- Preview picture (`public/og.jpg`) and icons: `python3 tools/make_share_images.py`.
+- Add your Instagram or Facebook links to `social` in `src/config.ts`.
+- The build writes the full page into `index.html`, plus `robots.txt` and `sitemap.xml`.
+
 ## Put it online (Cloudflare)
 
 The site runs on Cloudflare at https://oye-pinni.in. Every push to `main` goes live by itself.
