@@ -4,7 +4,7 @@ import { shop } from './config'
 import { cartLines, rupees, totals, type Cart } from './order'
 import { Film } from './Film'
 import { Checkout } from './Checkout'
-import { WhatsApp } from './icons'
+import { Instagram, WhatsApp } from './icons'
 import { Menu } from './Menu'
 
 const CART_KEY = 'oye-pinni-cart'
@@ -178,6 +178,7 @@ export function App() {
           <p lang="pa" className="gurmukhi">ਪੰਜਾਬ ਤੋਂ, ਪਿਆਰ ਨਾਲ</p>
           <div className="contact">
             <a href={chatLink} target="_blank" rel="noreferrer"><WhatsApp />Chat on WhatsApp</a>
+            <a href={`https://www.instagram.com/${shop.instagram}/`} target="_blank" rel="noreferrer"><Instagram />@{shop.instagram}</a>
             <a href={`tel:+${shop.whatsapp}`}><Phone />{shop.phoneLabel}</a>
             <a href={shareLink} target="_blank" rel="noreferrer"><Share2 />Share with family</a>
           </div>

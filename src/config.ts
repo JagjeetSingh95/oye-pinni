@@ -25,8 +25,11 @@ export const shop = {
   /** Website address, without a slash at the end. */
   url: 'https://oye-pinni.in',
 
-  /** Links to your Instagram, Facebook or YouTube pages. Google uses them to recognise the brand. */
-  social: [] as string[],
+  /** Instagram username, without the @. */
+  instagram: 'oyepinnii',
+
+  /** Links to your social pages. Google uses them to recognise the brand. */
+  social: ['https://www.instagram.com/oyepinnii/'],
 
   /** Country code + number, digits only. */
   whatsapp: '918556062929',

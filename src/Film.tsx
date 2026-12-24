@@ -1,4 +1,6 @@
 import { Pause, Play } from 'lucide-react'
+import { shop } from './config'
+import { Instagram } from './icons'
 import { useEffect, useRef, useState } from 'react'
 
 /** Clips in /public/film, in playing order. Made by tools/make_film.sh. */
@@ -148,6 +150,9 @@ export function Film() {
           ))}
         </ol>
       </div>
+      <a className="film-more" href={`https://www.instagram.com/${shop.instagram}/`} target="_blank" rel="noreferrer">
+        <Instagram />See more on Instagram
+      </a>
     </section>
   )
 }

@@ -82,6 +82,10 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; padding: 0; 
 .film li.on { border-color: var(--rani); }
 .film li.on b { color: var(--rani); }
 
+.film-more { grid-column: 1 / -1; justify-self: center; display: flex; align-items: center; gap: 10px; min-height: 48px; margin-top: -44px; padding: 6px 26px; border: 1.5px solid var(--rani); border-radius: 24px; color: var(--rani); font-weight: 600; text-decoration: none; }
+.film-more:hover { background: var(--rani); color: #fff; }
+.film-more svg { width: 20px; height: 20px; }
+
 /* shop */
 .menu { padding: var(--gap) 0 40px; }
 .menu h2, .inside h2, .delivery h2 { text-align: center; }
@@ -244,6 +248,7 @@ footer .wrap > img { width: min(280px, 66vw); }
   .film-text { order: -1; text-align: center; }
   .film-text > p { text-wrap: balance; margin-top: 8px; font-size: 1.05rem; }
   .film ol { display: none; }
+  .film-more { margin-top: 0; }
   .film-now { display: block; }
   .menu { padding-bottom: 24px; }
   .posters { grid-template-columns: repeat(3, 78%); gap: 14px; padding-inline: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none; }
