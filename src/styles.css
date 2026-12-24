@@ -62,7 +62,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; padding: 0; 
 .promise svg { width: 32px; height: 32px; stroke-width: 1.5; }
 
 /* shop */
-.menu { padding: var(--gap) 0; }
+.menu { padding: var(--gap) 0 40px; }
 .menu h2, .inside h2, .delivery h2 { text-align: center; }
 .menu h2, .delivery h2 { color: var(--rani); }
 .sizes { position: sticky; top: 74px; z-index: 3; display: grid; grid-template-columns: 1fr 1fr; width: min(300px, 100%); margin: 24px auto 40px; padding: 4px; border: 0; background: #fbe3b4; border-radius: 27px; }
@@ -96,6 +96,21 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; padding: 0; 
 .help h3 { margin-top: 20px; font-size: 1.4rem; }
 .help .btn { margin-top: auto; min-height: 46px; padding: 6px 12px; border: 1.5px solid var(--rani); color: var(--rani); font-size: 1rem; }
 .help .btn:hover { background: var(--rani); color: #fff; }
+
+/* posters: one line, one colour, one big pinni */
+.posters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; padding: 0 max(24px, calc(50vw - 580px)) var(--gap); }
+.poster { position: relative; aspect-ratio: 4 / 5; padding: 32px 28px; border-radius: 16px; overflow: hidden; color: #fff; text-align: center; text-decoration: none; }
+.poster h2 { font-size: clamp(2rem, 3.4vw, 2.7rem); font-weight: 700; line-height: 1; }
+.poster p { margin-top: 10px; font-size: 1.1rem; font-weight: 500; }
+.poster img { position: absolute; left: 50%; max-width: none; translate: -50% 0; transition: transform .3s ease-out; }
+.poster:hover img { transform: translateY(-6px); }
+.chai { background: #2f6b3c; }
+.chai img { width: 132%; top: 49%; }
+.nani { background: #2f56a6; }
+.nani img { width: 118%; top: 42%; }
+.ghar { background: var(--rani); }
+.ghar p { color: var(--gold); }
+.ghar img { width: 122%; top: 38%; }
 
 /* ingredients */
 .inside { padding: var(--gap) 0; background: var(--marigold); color: var(--velvet); }
@@ -209,6 +224,11 @@ footer .wrap > img { width: min(280px, 66vw); }
   .help svg { width: 34px; height: 34px; }
   .items .help h3 { font-size: 1.2rem; }
   .items .help p { font-size: 1rem; }
+  .menu { padding-bottom: 24px; }
+  .posters { grid-template-columns: repeat(3, 78%); gap: 14px; padding-inline: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none; }
+  .posters::-webkit-scrollbar { display: none; }
+  .poster { scroll-snap-align: start; padding: 28px 20px; }
+  .poster h2 { font-size: 2.1rem; }
   .lead { margin-bottom: 36px; }
   .inside ul { grid-template-columns: 1fr 1fr; gap: 32px 16px; }
   .inside li img { width: 124px; }

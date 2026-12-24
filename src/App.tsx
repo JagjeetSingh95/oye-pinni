@@ -23,6 +23,8 @@ const shareLink = `https://wa.me/?text=${encodeURIComponent(shareText)}`
 
 const chatLink = `https://wa.me/${shop.whatsapp}?text=${encodeURIComponent('Hi Oye Pinni! I have a question.')}`
 
+const bigOrderLink = `https://wa.me/${shop.whatsapp}?text=${encodeURIComponent('Hi Oye Pinni! I want to ask about a big order for a family function.')}`
+
 export function App() {
   const [cart, setCart] = useState<Cart>({})
   const [loaded, setLoaded] = useState(false)
@@ -109,6 +111,24 @@ export function App() {
         </ul>
 
         <Menu cart={cart} setQty={setQty} chatLink={chatLink} />
+
+        <section className="posters" aria-label="Oye! moments">
+          <a className="poster chai" href="#menu">
+            <h2>Chai ready hai?</h2>
+            <p>Then you know what's missing.</p>
+            <img src="./pinni-open.webp" alt="A pinni broken in half" width="955" height="714" loading="lazy" />
+          </a>
+          <a className="poster nani" href="#menu">
+            <h2>Ek hor kha lo.</h2>
+            <p>Every Nani, every single time.</p>
+            <img src="./pinni.webp" alt="A pinni topped with an almond" width="874" height="820" loading="lazy" />
+          </a>
+          <a className="poster ghar" href={bigOrderLink} target="_blank" rel="noreferrer">
+            <h2>Shaadi wala ghar?</h2>
+            <p>Ask us about big orders.</p>
+            <img src="./thali-phone.webp" alt="A brass plate full of pinnis" width="1008" height="915" loading="lazy" />
+          </a>
+        </section>
 
         <section className="inside" id="ingredients">
           <div className="wrap">
