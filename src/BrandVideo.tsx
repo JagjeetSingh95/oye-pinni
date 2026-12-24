@@ -10,7 +10,7 @@ export function BrandVideo({ src, poster }: { src: string; poster: string }) {
 
   return (
     <div className="video">
-      {!playing && <img src={poster} alt="Pinnis topped with almonds on a brass plate" width="640" height="630" loading="lazy" />}
+      {!playing && <img src={poster} alt="Nani's hand passing a pinni into a younger hand" width="705" height="989" loading="lazy" />}
       {src && !playing && (
         <button className="play" onClick={() => setPlaying(true)}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>

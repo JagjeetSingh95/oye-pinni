@@ -1,9 +1,9 @@
-import { useEffect, useMemo, useState } from 'react'
-import { localCities, products, shop, SIZES } from './config'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { shop } from './config'
 import { cartLines, rupees, totals, type Cart } from './order'
 import { BrandVideo } from './BrandVideo'
 import { Checkout } from './Checkout'
-import { Stepper } from './Stepper'
+import { Menu } from './Menu'
 
 const CART_KEY = 'oye-pinni-cart'
 
@@ -30,6 +30,15 @@ export function App() {
     }
   }, [cart])
 
+  // The small header logo appears once the big one has scrolled away.
+  const bigLogo = useRef<HTMLImageElement>(null)
+  const [pastLogo, setPastLogo] = useState(false)
+  useEffect(() => {
+    const seen = new IntersectionObserver(([e]) => setPastLogo(!e.isIntersecting), { rootMargin: '-70px 0px 0px' })
+    if (bigLogo.current) seen.observe(bigLogo.current)
+    return () => seen.disconnect()
+  }, [])
+
   const { packs, subtotal } = useMemo(() => totals(cartLines(cart)), [cart])
   const packLabel = `${packs} ${packs === 1 ? 'pack' : 'packs'}`
 
@@ -43,11 +52,13 @@ export function App() {
   return (
     <>
       <header className="top">
-        <a href="#home" className="logo"><img src="./logo.png" alt="Oye Pinni!" width="314" height="201" /></a>
+        <a href="#home" className={pastLogo ? 'logo show' : 'logo'} tabIndex={pastLogo ? 0 : -1} aria-hidden={!pastLogo}>
+          <img src="./logo.svg" alt="Oye Pinni!" width="314" height="201" />
+        </a>
         <nav aria-label="Main">
           <a href="#menu">Menu</a>
+          <a href="#ingredients">Ingredients</a>
           <a href="#story">Our story</a>
-          <a href="#delivery">Delivery</a>
         </nav>
         <button className="cart-btn" onClick={() => setOpen(true)}>
           Your order{packs > 0 && <span className="count">{packs}</span>}
@@ -56,57 +67,38 @@ export function App() {
 
       <main>
         <section className="hero" id="home">
-          <img className="hero-photo" src="./hands.webp" alt="Nani's hand passing a pinni into a younger hand" width="705" height="989" />
           <div className="hero-text">
-            <h1>Nani taught Maa.<br />Maa taught us.</h1>
-            <p>Homemade pinnis and desi panjeeri, Punjab se, pyaar se.</p>
-            <a className="btn gold" href="#menu">Choose your pinnis</a>
-            <p className="hero-note">Same-day delivery in {localCities.slice(0, -1).join(', ')} and {localCities.at(-1)}</p>
+            <h1>
+              <img ref={bigLogo} src="./logo.svg" alt="Oye Pinni!" width="314" height="201" />
+              <span>Homemade Punjabi pinnis</span>
+            </h1>
+            <p className="tagline">Nani taught Maa. Maa taught us.</p>
+            <a className="btn gold" href="#menu">Order now</a>
           </div>
+          <img className="hero-photo" src="./plate.webp" alt="Pinnis topped with almonds on a brass plate, one broken open" width="640" height="630" />
         </section>
 
-        <section className="menu" id="menu">
+        <Menu cart={cart} setQty={setQty} chatLink={chatLink} />
+
+        <section className="inside" id="ingredients">
           <div className="wrap">
-            <div className="menu-head">
-              <h2>Our menu</h2>
-              <p>Pick a pack size and add as many as you like. Pre-orders are welcome too.</p>
-            </div>
-            <ul className="items">
-              {products.map((p) => (
-                <li key={p.id}>
-                  <div className="item-text">
-                    <h3>{p.name}{p.note && <small> {p.note}</small>}</h3>
-                    <p>{p.description}</p>
-                  </div>
-                  <div className="packs">
-                    {SIZES.map((s) => {
-                      const price = p.prices[s]
-                      const key = `${p.id}:${s}`
-                      const label = `${p.name}${p.note ? ' ' + p.note : ''}, ${s} g`
-                      if (price === undefined) return <div key={s} className="pack none" aria-hidden="true" />
-                      return (
-                        <div key={s} className={cart[key] ? 'pack on' : 'pack'}>
-                          <span className="pack-info"><span>{s} g</span><b>{rupees(price)}</b></span>
-                          <Stepper label={label} qty={cart[key] ?? 0} onChange={(q) => setQty(key, q)} />
-                        </div>
-                      )
-                    })}
-                  </div>
-                </li>
-              ))}
-            </ul>
-            <p className="ask">
-              Want gluten-free, or need to check ingredients and allergens? <a href={chatLink} target="_blank" rel="noreferrer">Ask us on WhatsApp</a> before you order.
-            </p>
+            <h2>No white sugar. Ever.</h2>
+            <p className="lead">A pinni is Punjab's own laddu, and it's only as good as what goes into it. This is what goes into ours.</p>
+            <dl>
+              <div><dt>Pure desi ghee</dt><dd>The base of every pinni we make.</dd></div>
+              <div><dt>Desi khand, jaggery and dates</dt><dd>The only things we sweeten with.</dd></div>
+              <div><dt>Kachi haldi</dt><dd>Raw turmeric in our Haldi Pinni, not powder.</dd></div>
+              <div><dt>Dry fruits</dt><dd>Mixed generously through our Atta Pinni.</dd></div>
+            </dl>
           </div>
         </section>
 
         <section className="story" id="story">
-          <BrandVideo src={shop.brandVideo} poster="./plate.webp" />
+          <BrandVideo src={shop.brandVideo} poster="./hands.webp" />
           <div className="story-text">
-            <h2>A family recipe, still made at home</h2>
+            <h2>From Nani's kitchen to yours</h2>
             <p>Every Punjabi home has a dabba of pinnis, and somebody who makes them best. In ours it was Nani. She taught Maa, and Maa taught us.</p>
-            <p>Now we make them for your home too.</p>
+            <p>Oye Pinni is that same recipe, still made at home. Punjab se, pyaar se.</p>
           </div>
         </section>
 
@@ -134,7 +126,7 @@ export function App() {
 
       <footer>
         <div className="wrap">
-          <img src="./logo.png" alt="" width="314" height="201" loading="lazy" />
+          <img src="./logo.svg" alt="" width="314" height="201" loading="lazy" />
           <p lang="pa" className="gurmukhi">ਪੰਜਾਬ ਤੋਂ, ਪਿਆਰ ਨਾਲ</p>
           <div className="contact">
             <a href={chatLink} target="_blank" rel="noreferrer">Chat on WhatsApp</a>

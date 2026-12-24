@@ -9,7 +9,8 @@ export interface Product {
   id: string
   name: string
   note?: string
-  description: string
+  /** Shown under the name in the menu. */
+  ingredients: string
   /** Price in rupees per pack. Leave a size out if you don't sell it. */
   prices: Partial<Record<Size, number>>
 }
@@ -38,45 +39,45 @@ export const products: Product[] = [
   {
     id: 'atta',
     name: 'Atta Pinni',
-    description: 'The classic. Wheat atta, slow-roasted in desi ghee and rolled by hand.',
+    ingredients: 'Wheat atta, pure desi ghee, desi khand, dry fruits',
     prices: { 350: 260, 500: 360 },
   },
   {
     id: 'atta-flax',
     name: 'Atta Pinni',
     note: 'with Flaxseeds',
-    description: 'The classic with alsi (flaxseed) for a deeper, nuttier bite.',
+    ingredients: 'Wheat atta, flaxseeds, pure desi ghee, desi khand, dry fruits',
     prices: { 350: 260, 500: 375 },
   },
   {
     id: 'haldi',
     name: 'Haldi Pinni',
-    description: 'Warm, earthy haldi in every bite. Made for cold mornings.',
+    ingredients: 'Raw kachi haldi, pure desi ghee, desi khand',
     prices: { 350: 250, 500: 360 },
   },
   {
     id: 'methi-channa',
     name: 'Methi Channa Atta',
-    description: 'Methi and channa atta together. Gently bitter, very Punjabi.',
+    ingredients: 'Methi, channa atta, pure desi ghee, desi khand',
     prices: { 350: 260, 500: 360 },
   },
   {
     id: 'methi-channa-sf',
     name: 'Methi Channa Atta',
     note: 'Sugar-Free',
-    description: 'Our methi channa pinni in its sugar-free version.',
+    ingredients: 'Methi, channa atta, pure desi ghee, sweetened only with dates',
     prices: { 350: 260, 500: 360 },
   },
   {
     id: 'ragi',
     name: 'Ragi Date Jaggery',
-    description: 'Ragi, sweetened with dates and jaggery.',
+    ingredients: 'Ragi, dates, jaggery, pure desi ghee',
     prices: { 350: 260, 500: 375 },
   },
   {
     id: 'panjeeri',
     name: 'Desi Panjeeri',
-    description: 'Loose, roasted and crumbly. Eat it by the spoon with warm milk.',
+    ingredients: 'Roasted atta, pure desi ghee, desi khand',
     prices: { 500: 350 },
   },
 ]
