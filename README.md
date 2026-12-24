@@ -13,10 +13,10 @@ npm run dev
 
 ## Change prices, products, shipping or video
 
-Edit `src/config.ts`. It holds the WhatsApp number, products, prices, shipping rates, brand video and FSSAI number.
+Edit `src/config.ts`. It holds the WhatsApp number, products, prices, shipping rates and FSSAI number.
 
 - **Shipping:** fill in `charge` for each weight in `shippingRates`. Until then the site says shipping is confirmed on WhatsApp.
-- **Video:** put the file in `public/` and set `brandVideo: './brand-video.mp4'`, or paste a YouTube link. Keep a file under about 20 MB.
+- **Kitchen film:** `sh tools/make_film.sh video.mp4` cuts a new video into clips. Set the times in that file and the captions in `src/Film.tsx`.
 - **Product photos:** put square photos in `public/photos/` and set `photo: './photos/haldi.jpg'` on the product. Until then its phulkari motif shows (drawn by `tools/make_art.py`).
 
 ## Connect the order sheet

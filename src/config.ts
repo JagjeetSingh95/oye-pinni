@@ -1,6 +1,6 @@
 /**
  * Everything you are likely to change lives in this file:
- * contact number, products, prices, shipping rates, brand video.
+ * contact number, products, prices, shipping rates.
  */
 
 export type Size = 350 | 500
@@ -35,12 +35,6 @@ export const shop = {
   /** Google Apps Script web app URL. See README, "Connect the order sheet". */
   orderSheetUrl: '',
 
-  /**
-   * Brand video. Either a file in /public (e.g. './brand-video.mp4')
-   * or a YouTube link. While empty, the section shows the photo alone.
-   */
-  brandVideo: '',
-
   /** Your FSSAI number. Shown in the footer once filled in. */
   fssai: '',
 }
@@ -51,7 +45,7 @@ export const products: Product[] = [
     name: 'Atta Pinni',
     ingredients: 'Wheat atta, pure desi ghee, desi khand, dry fruits',
     art: 'atta',
-    prices: { 350: 260, 500: 360 },
+    prices: { 350: 300, 500: 400 },
   },
   {
     id: 'atta-flax',
@@ -59,21 +53,21 @@ export const products: Product[] = [
     note: 'with Flaxseeds',
     ingredients: 'Wheat atta, flaxseeds, pure desi ghee, desi khand, dry fruits',
     art: 'flax',
-    prices: { 350: 260, 500: 375 },
+    prices: { 350: 300, 500: 400 },
   },
   {
     id: 'haldi',
     name: 'Haldi Pinni',
     ingredients: 'Raw kachi haldi, pure desi ghee, desi khand',
     art: 'haldi',
-    prices: { 350: 250, 500: 360 },
+    prices: { 350: 250, 500: 350 },
   },
   {
     id: 'methi-channa',
     name: 'Methi Channa Atta',
     ingredients: 'Methi, channa atta, pure desi ghee, desi khand',
     art: 'methi',
-    prices: { 350: 260, 500: 360 },
+    prices: { 350: 300, 500: 400 },
   },
   {
     id: 'methi-channa-sf',
@@ -81,14 +75,14 @@ export const products: Product[] = [
     note: 'with Dates',
     ingredients: 'Methi, channa atta, pure desi ghee, sweetened only with dates',
     art: 'dates',
-    prices: { 350: 260, 500: 360 },
+    prices: { 350: 300, 500: 400 },
   },
   {
     id: 'ragi',
     name: 'Ragi Date Jaggery',
     ingredients: 'Ragi, dates, jaggery, pure desi ghee',
     art: 'ragi',
-    prices: { 350: 260, 500: 375 },
+    prices: { 350: 300, 500: 400 },
   },
   {
     id: 'panjeeri',

@@ -61,6 +61,27 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; padding: 0; 
 .promise li { display: grid; justify-items: center; gap: 10px; text-align: center; font-weight: 500; line-height: 1.2; }
 .promise svg { width: 32px; height: 32px; stroke-width: 1.5; }
 
+/* kitchen film */
+.film { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 84px; align-items: center; width: min(1000px, 100% - 48px); margin-inline: auto; padding: var(--gap) 0 0; }
+.film-box { position: relative; aspect-ratio: 480 / 592; border-radius: 16px; overflow: hidden; background: var(--velvet); color: #fff; }
+.film-box > img, .film-box video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.film-box video { opacity: 0; }
+.film-box video.on { opacity: 1; }
+.film-bars { position: absolute; inset: 14px 14px auto; display: flex; gap: 5px; }
+.film-bars i { flex: 1; height: 3px; border-radius: 2px; background: #ffffff70; }
+.film-bars i.on { background: #fff; }
+.film-now { position: absolute; inset: auto 0 0; display: none; padding: 64px 76px 18px 20px; background: linear-gradient(transparent, #1f0206d9); font-size: 1.05rem; line-height: 1.3; }
+.film-now b { display: block; font-size: 1.35rem; font-weight: 600; }
+.film-btn { position: absolute; right: 14px; bottom: 16px; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #1f0206b3; color: #fff; }
+.film-btn svg { width: 20px; height: 20px; fill: currentColor; }
+.film h2 { color: var(--rani); }
+.film-text > p { margin-top: 14px; color: var(--soft); font-size: 1.15rem; }
+.film ol { margin-top: 28px; }
+.film li { padding: 11px 0 11px 20px; border-left: 3px solid var(--line); color: var(--soft); line-height: 1.35; transition: border-color .2s; }
+.film li b { display: block; font-size: 1.12rem; font-weight: 600; color: var(--ink); }
+.film li.on { border-color: var(--rani); }
+.film li.on b { color: var(--rani); }
+
 /* shop */
 .menu { padding: var(--gap) 0 40px; }
 .menu h2, .inside h2, .delivery h2 { text-align: center; }
@@ -124,12 +145,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; padding: 0; 
 /* story */
 .story { display: grid; grid-template-columns: 1fr 1fr; background: var(--velvet); color: var(--cream); }
 .story h2 { color: var(--gold); }
-.video { position: relative; min-height: 580px; }
-.video > img, .video iframe, .video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.video > img { object-fit: cover; object-position: 60% 42%; }
-.video video { object-fit: contain; }
-.play { position: absolute; left: 24px; bottom: 24px; display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 6px 28px 6px 22px; border-radius: 27px; background: var(--marigold); color: var(--velvet); font-weight: 600; }
-.play svg { fill: currentColor; }
+.story > img { width: 100%; height: 100%; min-height: 580px; object-fit: cover; object-position: 60% 42%; }
 .story-text { align-self: center; padding: 56px max(24px, calc(50vw - 580px)) 56px clamp(24px, 6vw, 84px); }
 .story-text p { margin-top: 18px; max-width: 30em; font-size: 1.15rem; line-height: 1.6; }
 
@@ -224,6 +240,11 @@ footer .wrap > img { width: min(280px, 66vw); }
   .help svg { width: 34px; height: 34px; }
   .items .help h3 { font-size: 1.2rem; }
   .items .help p { font-size: 1rem; }
+  .film { grid-template-columns: 1fr; gap: 24px; width: calc(100% - 40px); }
+  .film-text { order: -1; text-align: center; }
+  .film-text > p { text-wrap: balance; margin-top: 8px; font-size: 1.05rem; }
+  .film ol { display: none; }
+  .film-now { display: block; }
   .menu { padding-bottom: 24px; }
   .posters { grid-template-columns: repeat(3, 78%); gap: 14px; padding-inline: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none; }
   .posters::-webkit-scrollbar { display: none; }
@@ -233,7 +254,7 @@ footer .wrap > img { width: min(280px, 66vw); }
   .inside ul { grid-template-columns: 1fr 1fr; gap: 32px 16px; }
   .inside li img { width: 124px; }
   .story { grid-template-columns: 1fr; }
-  .video { min-height: 0; aspect-ratio: 1 / .95; }
+  .story > img { height: auto; min-height: 0; aspect-ratio: 1 / .95; }
   .story-text { padding: 36px 20px 64px; }
   .delivery ol { grid-template-columns: 1fr; gap: 28px; margin: 32px 0 40px; }
   .delivery li { display: grid; grid-template-columns: 36px 1fr; column-gap: 18px; align-items: center; padding-inline: 20px; text-align: left; }

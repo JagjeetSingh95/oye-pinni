@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Amphora, Bike, CandyOff, House, MapPin, Menu as MenuIcon, Phone, Share2, ShoppingBag, Truck, X } from 'lucide-react'
 import { shop } from './config'
 import { cartLines, rupees, totals, type Cart } from './order'
-import { BrandVideo } from './BrandVideo'
+import { Film } from './Film'
 import { Checkout } from './Checkout'
 import { WhatsApp } from './icons'
 import { Menu } from './Menu'
@@ -75,6 +75,7 @@ export function App() {
         </button>
         <nav id="nav" className={nav ? 'open' : ''} aria-label="Main" onClick={() => setNav(false)}>
           <a href="#menu">Shop</a>
+          <a href="#kitchen">Our kitchen</a>
           <a href="#ingredients">Ingredients</a>
           <a href="#story">Our story</a>
           <a href="#delivery">Delivery</a>
@@ -110,6 +111,8 @@ export function App() {
           <li><Truck />Ships across India</li>
         </ul>
 
+        <Film />
+
         <Menu cart={cart} setQty={setQty} chatLink={chatLink} />
 
         <section className="posters" aria-label="Oye! moments">
@@ -144,7 +147,7 @@ export function App() {
         </section>
 
         <section className="story" id="story">
-          <BrandVideo src={shop.brandVideo} poster="./hands.webp" />
+          <img src="./hands.webp" alt="Nani's hand passing a pinni into a younger hand" width="705" height="989" loading="lazy" />
           <div className="story-text">
             <h2>From Nani's kitchen to yours</h2>
             <p>Every Punjabi home has a dabba of pinnis, and somebody who makes them best. In ours it was Nani. She taught Maa, and Maa taught us.</p>
