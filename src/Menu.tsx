@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { products, SIZES, type Size } from './config'
 import { rupees, type Cart } from './order'
+import { WhatsApp } from './icons'
 import { Stepper } from './Stepper'
 
 interface Props {
@@ -15,7 +16,7 @@ export function Menu({ cart, setQty, chatLink }: Props) {
   return (
     <section className="menu" id="menu">
       <div className="wrap">
-        <h2>Pick your pinni</h2>
+        <h2>Our pinnis</h2>
         <fieldset className="sizes">
           <legend>Pack size</legend>
           {SIZES.map((s) => (
@@ -35,24 +36,26 @@ export function Menu({ cart, setQty, chatLink }: Props) {
             const other = SIZES.find((s) => s !== shown && cart[`${p.id}:${s}`])
             return (
               <li key={p.id}>
-                <img className={p.photo ? 'pic photo' : 'pic'} src={p.photo ?? `./art/${p.art}.svg`} alt="" width="400" height="400" loading="lazy" />
-                <div className="item-text">
-                  <h3>{name}</h3>
-                  <p>{p.ingredients}</p>
-                  {shown !== size && <p className="also">{shown} g pack only</p>}
-                  {other && <p className="also">{cart[`${p.id}:${other}`]} × {other} g also in your order</p>}
-                </div>
+                <img src={p.photo ?? `./art/${p.art}.svg`} alt="" width="400" height="400" loading="lazy" />
+                <h3>{name}</h3>
+                <p>{p.ingredients}</p>
                 <div className="buy">
-                  <span className="price">{rupees(p.prices[shown]!)}</span>
+                  <p className="price">
+                    <b>{rupees(p.prices[shown]!)}</b> <span>{shown} g{shown !== size && ' only'}</span>
+                    {other && <em>+ {cart[`${p.id}:${other}`]} × {other} g added</em>}
+                  </p>
                   <Stepper key={key} label={`${name}, ${shown} g`} qty={cart[key] ?? 0} onChange={(q) => setQty(key, q)} />
                 </div>
               </li>
             )
           })}
+          <li className="help">
+            <WhatsApp />
+            <h3>Not sure which one?</h3>
+            <p>Ask us about gluten-free, allergies or big orders.</p>
+            <a className="btn" href={chatLink} target="_blank" rel="noreferrer">Chat with us</a>
+          </li>
         </ul>
-        <p className="ask">
-          Allergic to something, or want gluten-free? <a href={chatLink} target="_blank" rel="noreferrer">Ask us on WhatsApp</a>
-        </p>
       </div>
     </section>
   )

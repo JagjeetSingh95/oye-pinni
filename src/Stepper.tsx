@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { Minus, Plus } from 'lucide-react'
 
 interface Props {
   label: string
@@ -14,9 +15,9 @@ export function Stepper({ label, qty, onChange }: Props) {
   }
   return (
     <span className="stepper">
-      <button type="button" aria-label={`Remove one ${label}`} onClick={() => onChange(qty - 1)}>−</button>
+      <button type="button" aria-label={`Remove one ${label}`} onClick={() => onChange(qty - 1)}><Minus /></button>
       <output aria-label={`${label} quantity`}>{qty}</output>
-      <button type="button" autoFocus={justAdded.current} aria-label={`Add one more ${label}`} onClick={() => onChange(qty + 1)}>+</button>
+      <button type="button" autoFocus={justAdded.current} aria-label={`Add one more ${label}`} onClick={() => onChange(qty + 1)}><Plus /></button>
     </span>
   )
 }

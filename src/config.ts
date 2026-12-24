@@ -45,7 +45,6 @@ export const products: Product[] = [
     name: 'Atta Pinni',
     ingredients: 'Wheat atta, pure desi ghee, desi khand, dry fruits',
     art: 'atta',
-    photo: './plate.webp',
     prices: { 350: 260, 500: 360 },
   },
   {

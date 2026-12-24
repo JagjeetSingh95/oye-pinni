@@ -169,6 +169,33 @@ def panjeeri():
     a.save('panjeeri')
 
 
+def ghee():
+    a = Art('#a50f42')
+    gold, deep = '#f6b63a', '#d98a1c'
+    # A brass pot, folded down the middle like the leaves.
+    a.poly([(200, 150), (122, 150), (74, 236), (110, 326), (200, 340)], gold, 'h')
+    a.poly([(200, 150), (278, 150), (326, 236), (290, 326), (200, 340)], deep, 'v')
+    a.poly([(200, 118), (108, 118), (124, 150), (200, 150)], deep, 'v')
+    a.poly([(200, 118), (292, 118), (276, 150), (200, 150)], gold, 'h')
+    for x in (128, 176, 224, 272):
+        a.diamond(x, 240, 20, WHITE)
+        a.diamond(x, 240, 8, RED)
+    a.leaf(200, 108, 0, 70, 44, '#ffe08a', .35)
+    a.leaf(152, 108, -18, 46, 28, '#ffe08a', .35)
+    a.leaf(248, 108, 18, 46, 28, '#ffe08a', .35)
+    a.save('ghee')
+
+
+def nuts():
+    a = Art('#ead3a2')
+    a.ring(200, 200, 6, 34, 140, 76, '#a4531c', 0, .42)
+    a.ring(200, 200, 6, 40, 84, 34, '#e0a45c', 30, .5)
+    a.diamond(200, 200, 24, RED)
+    for x, y in [(0, 0), (400, 0), (0, 400), (400, 400)]:
+        a.ring(x, y, 12, 20, 60, 30, '#a4531c', 15)
+    a.save('nuts')
+
+
 def border():
     a = Art(None, 96, 48)
     a.poly([(0, 0), (96, 0), (96, 48), (0, 48)], '#7a0c34', 'h')
@@ -183,5 +210,5 @@ def border():
     a.save('border')
 
 
-for draw in (atta, flax, haldi, methi, dates, ragi, panjeeri, border):
+for draw in (atta, flax, haldi, methi, dates, ragi, panjeeri, ghee, nuts, border):
     draw()

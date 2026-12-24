@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { Amphora, Bike, CandyOff, House, MapPin, Menu as MenuIcon, Phone, ShoppingBag, Truck, X } from 'lucide-react'
 import { shop } from './config'
 import { cartLines, rupees, totals, type Cart } from './order'
 import { BrandVideo } from './BrandVideo'
 import { Checkout } from './Checkout'
+import { WhatsApp } from './icons'
 import { Menu } from './Menu'
 
 const CART_KEY = 'oye-pinni-cart'
@@ -21,6 +23,7 @@ const chatLink = `https://wa.me/${shop.whatsapp}?text=${encodeURIComponent('Hi O
 export function App() {
   const [cart, setCart] = useState<Cart>(loadCart)
   const [open, setOpen] = useState(false)
+  const [nav, setNav] = useState(false)
 
   useEffect(() => {
     try {
@@ -51,17 +54,23 @@ export function App() {
 
   return (
     <>
+      <p className="notice">Same-day delivery in Chandigarh Tricity</p>
+
       <header className="top">
+        <button className="icon-btn nav-btn" aria-label={nav ? 'Close menu' : 'Open menu'} aria-expanded={nav} aria-controls="nav" onClick={() => setNav(!nav)}>
+          {nav ? <X /> : <MenuIcon />}
+        </button>
+        <nav id="nav" className={nav ? 'open' : ''} aria-label="Main" onClick={() => setNav(false)}>
+          <a href="#menu">Shop</a>
+          <a href="#ingredients">Ingredients</a>
+          <a href="#story">Our story</a>
+          <a href="#delivery">Delivery</a>
+        </nav>
         <a href="#home" className={pastLogo ? 'logo show' : 'logo'} tabIndex={pastLogo ? 0 : -1} aria-hidden={!pastLogo}>
           <img src="./logo.svg" alt="Oye Pinni!" width="314" height="201" />
         </a>
-        <nav aria-label="Main">
-          <a href="#menu">Menu</a>
-          <a href="#ingredients">Ingredients</a>
-          <a href="#story">Our story</a>
-        </nav>
-        <button className="cart-btn" onClick={() => setOpen(true)}>
-          Your order{packs > 0 && <span className="count">{packs}</span>}
+        <button className="icon-btn bag" aria-label={`Your order, ${packLabel}`} onClick={() => setOpen(true)}>
+          <ShoppingBag />{packs > 0 && <span className="count">{packs}</span>}
         </button>
       </header>
 
@@ -73,7 +82,7 @@ export function App() {
               <span>Homemade Punjabi pinnis</span>
             </h1>
             <p className="tagline">Nani taught Maa. Maa taught us.</p>
-            <a className="btn gold" href="#menu">Order now</a>
+            <a className="btn gold" href="#menu">Shop pinnis</a>
           </div>
           <picture>
             <source media="(max-width: 760px)" srcSet="./thali-phone.webp" width="1008" height="915" />
@@ -82,9 +91,10 @@ export function App() {
         </section>
 
         <ul className="promise">
-          <li>Pure desi ghee</li>
-          <li>No white sugar</li>
-          <li>Made at home</li>
+          <li><House />Made at home</li>
+          <li><Amphora />Pure desi ghee</li>
+          <li><CandyOff />No white sugar</li>
+          <li><Truck />Ships across India</li>
         </ul>
 
         <Menu cart={cart} setQty={setQty} chatLink={chatLink} />
@@ -92,13 +102,13 @@ export function App() {
         <section className="inside" id="ingredients">
           <div className="wrap">
             <h2>No white sugar. Ever.</h2>
-            <p className="lead">A pinni is Punjab's own laddu, and it's only as good as what goes into it. This is what goes into ours.</p>
-            <dl>
-              <div><dt>Pure desi ghee</dt><dd>The base of every pinni we make.</dd></div>
-              <div><dt>Desi khand, jaggery, dates</dt><dd>The only things we sweeten with.</dd></div>
-              <div><dt>Kachi haldi</dt><dd>Raw turmeric in our Haldi Pinni, not powder.</dd></div>
-              <div><dt>Dry fruits</dt><dd>Mixed generously through our Atta Pinni.</dd></div>
-            </dl>
+            <p className="lead">A pinni is Punjab's own laddu, and it's only as good as what goes into it.</p>
+            <ul>
+              <li><img src="./art/ghee.svg" alt="" width="400" height="400" loading="lazy" /><h3>Pure desi ghee</h3><p>The base of every pinni we make</p></li>
+              <li><img src="./art/dates.svg" alt="" width="400" height="400" loading="lazy" /><h3>Khand, jaggery, dates</h3><p>All we ever sweeten with</p></li>
+              <li><img src="./art/haldi.svg" alt="" width="400" height="400" loading="lazy" /><h3>Kachi haldi</h3><p>Raw turmeric, not powder</p></li>
+              <li><img src="./art/nuts.svg" alt="" width="400" height="400" loading="lazy" /><h3>Dry fruits</h3><p>All through our Atta Pinni</p></li>
+            </ul>
           </div>
         </section>
 
@@ -113,23 +123,16 @@ export function App() {
 
         <section className="delivery" id="delivery">
           <div className="wrap">
-            <h2>How it reaches you</h2>
-            <div className="zones">
-              <div>
-                <h3>Chandigarh, Mohali, Panchkula</h3>
-                <p>Delivered the same day.</p>
-              </div>
-              <div>
-                <h3>Everywhere else</h3>
-                <p>Shipped to your address. The shipping charge depends on the weight of your order.</p>
-              </div>
-            </div>
-            <h3 className="how">Three steps to order</h3>
+            <h2>Easy to order</h2>
             <ol>
-              <li><b>Pick your packs</b> from the menu.</li>
-              <li><b>Fill in your address</b> so we know where to send them.</li>
-              <li><b>Press send on WhatsApp.</b> We confirm your order and payment in the chat.</li>
+              <li><ShoppingBag /><h3>Pick your packs</h3><p>Choose 350 g or 500 g</p></li>
+              <li><MapPin /><h3>Add your address</h3><p>So we know where to send them</p></li>
+              <li><WhatsApp /><h3>Send on WhatsApp</h3><p>We confirm delivery and payment there</p></li>
             </ol>
+            <div className="zones">
+              <div><Bike /><h3>Chandigarh, Mohali, Panchkula</h3><p>Delivered the same day</p></div>
+              <div><Truck /><h3>Everywhere else</h3><p>Shipped to you, charged by weight</p></div>
+            </div>
           </div>
         </section>
       </main>
@@ -140,8 +143,8 @@ export function App() {
           <img src="./logo.svg" alt="" width="314" height="201" loading="lazy" />
           <p lang="pa" className="gurmukhi">ਪੰਜਾਬ ਤੋਂ, ਪਿਆਰ ਨਾਲ</p>
           <div className="contact">
-            <a href={chatLink} target="_blank" rel="noreferrer">Chat on WhatsApp</a>
-            <a href={`tel:+${shop.whatsapp}`}>Call {shop.phoneLabel}</a>
+            <a href={chatLink} target="_blank" rel="noreferrer"><WhatsApp />Chat on WhatsApp</a>
+            <a href={`tel:+${shop.whatsapp}`}><Phone />{shop.phoneLabel}</a>
           </div>
           {shop.fssai && <p>FSSAI Lic. No. {shop.fssai}</p>}
         </div>

@@ -1,3 +1,4 @@
+import { Play } from 'lucide-react'
 import { useState } from 'react'
 
 const youtubeId = (url: string) =>
@@ -13,7 +14,7 @@ export function BrandVideo({ src, poster }: { src: string; poster: string }) {
       {!playing && <img src={poster} alt="Nani's hand passing a pinni into a younger hand" width="705" height="989" loading="lazy" />}
       {src && !playing && (
         <button className="play" onClick={() => setPlaying(true)}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>
+          <Play />
           Watch our film
         </button>
       )}

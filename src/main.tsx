@@ -1,9 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import '@fontsource/rozha-one/400.css'
-import '@fontsource/mukta-mahee/400.css'
-import '@fontsource/mukta-mahee/600.css'
-import '@fontsource/mukta-mahee/700.css'
+import '@fontsource-variable/outfit'
+import '@fontsource/mukta-mahee/gurmukhi-600.css'
 import './styles.css'
 import { App } from './App'
 
